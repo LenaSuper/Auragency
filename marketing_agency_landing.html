@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1612;
+    --gold: #C9A84C;
+    --gold-light: #E8D5A0;
+    --warm: #8B6F47;
+    --muted: #6B5E4E;
+    --bg: #FDFAF5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(253,250,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 2px;
+    color: var(--dark); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--dark);
+    background: var(--gold); padding: 10px 24px;
+    border: none; cursor: pointer; transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--dark); color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 48px 80px 48px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 10px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: ''; width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 76px);
+    font-weight: 300; line-height: 1.05;
+    color: var(--dark); margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 13px; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 420px; margin-bottom: 48px;
+  }
+  .hero-btns { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--bg);
+    background: var(--dark); padding: 16px 36px;
+    border: 2px solid var(--dark); cursor: pointer;
+    transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+  .btn-secondary {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--dark);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transition: color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--gold); }
+  .btn-secondary::after { content: '→'; font-size: 14px; }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid rgba(201,168,76,0.3);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600; color: var(--gold);
+  }
+  .stat-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .hero-visual {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(139,111,71,0.1) 0%, transparent 50%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .hero-card-stack { position: relative; width: 320px; height: 380px; }
+  .mock-card {
+    position: absolute; border-radius: 2px;
+    padding: 28px; font-size: 12px;
+  }
+  .mock-card-1 {
+    width: 260px; background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    top: 20px; left: 0;
+    animation: float1 6s ease-in-out infinite;
+  }
+  .mock-card-2 {
+    width: 240px; background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.5);
+    bottom: 20px; right: 0;
+    animation: float2 6s ease-in-out infinite;
+  }
+  .card-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: rgba(255,255,255,0.9);
+    font-weight: 300; margin-bottom: 12px;
+  }
+  .card-bar { height: 2px; background: rgba(201,168,76,0.3); margin-bottom: 8px; border-radius: 1px; }
+  .card-bar-fill { height: 100%; background: var(--gold); border-radius: 1px; }
+  .card-metric {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .card-metric span:last-child { color: var(--gold-light); }
+
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px) rotate(2deg); }
+    50% { transform: translateY(12px) rotate(2deg); }
+  }
+
+  /* NICHES */
+  .niches {
+    padding: 120px 48px;
+    background: var(--cream);
+  }
+  .section-header { margin-bottom: 72px; }
+  .section-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300; line-height: 1.1; color: var(--dark);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .niches-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .niche-card {
+    background: var(--dark); padding: 48px 32px;
+    position: relative; overflow: hidden;
+    cursor: pointer; transition: all 0.4s;
+    group: true;
+  }
+  .niche-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .niche-card:hover::before { transform: scaleX(1); }
+  .niche-card:hover { background: #251F18; }
+  .niche-icon {
+    font-size: 32px; margin-bottom: 28px; display: block;
+  }
+  .niche-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--cream);
+    margin-bottom: 12px;
+  }
+  .niche-desc {
+    font-size: 12px; color: rgba(245,240,232,0.5);
+    line-height: 1.7; font-weight: 300;
+  }
+  .niche-num {
+    position: absolute; top: 20px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px; font-weight: 300;
+    color: rgba(201,168,76,0.08); line-height: 1;
+  }
+
+  /* SERVICES */
+  .services { padding: 120px 48px; background: var(--bg); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 72px; }
+  .service-item {
+    padding: 48px 40px;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .service-item:hover { border-color: rgba(201,168,76,0.5); }
+  .service-item::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 3px;
+    background: var(--gold);
+    height: 0; transition: height 0.4s;
+  }
+  .service-item:hover::after { height: 100%; }
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--gold);
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400; color: var(--dark);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.8; margin-bottom: 24px;
+  }
+  .service-price {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag {
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 12px; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--warm);
+  }
+
+  /* PRICING */
+  .pricing { padding: 120px 48px; background: var(--dark); }
+  .pricing .section-title { color: var(--cream); }
+  .pricing .section-tag { color: var(--gold); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 72px; }
+  .price-card {
+    padding: 56px 40px;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: relative; transition: all 0.3s;
+  }
+  .price-card.featured {
+    background: var(--gold); border-color: var(--gold);
+  }
+  .price-card:not(.featured):hover { border-color: rgba(201,168,76,0.5); }
+  .price-tier {
+    font-size: 10px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .price-card.featured .price-tier { color: rgba(26,22,18,0.7); }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 300; color: var(--cream);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .price-card.featured .price-amount { color: var(--dark); }
+  .price-period {
+    font-size: 11px; color: rgba(245,240,232,0.4);
+    margin-bottom: 40px;
+  }
+  .price-card.featured .price-period { color: rgba(26,22,18,0.5); }
+  .price-features { list-style: none; margin-bottom: 40px; }
+  .price-features li {
+    font-size: 12px; color: rgba(245,240,232,0.65);
+    padding: 10px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .price-card.featured .price-features li { color: rgba(26,22,18,0.75); border-color: rgba(26,22,18,0.12); }
+  .price-features li::before { content: '—'; color: var(--gold); font-size: 10px; }
+  .price-card.featured .price-features li::before { color: var(--dark); }
+  .price-btn {
+    width: 100%; padding: 14px;
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent; color: var(--cream);
+  }
+  .price-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+  .price-card.featured .price-btn {
+    background: var(--dark); border-color: var(--dark); color: var(--cream);
+  }
+  .price-card.featured .price-btn:hover { background: rgba(26,22,18,0.8); }
+
+  /* CTA */
+  .cta-section {
+    padding: 140px 48px;
+    background: var(--cream);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'РОСТ';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 280px; font-weight: 300;
+    color: rgba(201,168,76,0.07);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none;
+  }
+  .cta-section .section-title { margin-bottom: 20px; }
+  .cta-section p {
+    font-size: 14px; color: var(--muted); max-width: 500px;
+    margin: 0 auto 48px; line-height: 1.8;
+  }
+  .cta-form {
+    display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .cta-form input {
+    flex: 1; padding: 16px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; border: 1px solid rgba(201,168,76,0.4);
+    background: var(--bg); color: var(--dark);
+    outline: none; transition: border-color 0.3s;
+  }
+  .cta-form input:focus { border-color: var(--gold); }
+  .cta-form input::placeholder { color: var(--muted); }
+  .cta-form button {
+    padding: 16px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--gold); color: var(--dark);
+    border: 1px solid var(--gold); cursor: pointer;
+    transition: all 0.3s; white-space: nowrap;
+  }
+  .cta-form button:hover { background: var(--dark); color: var(--gold); border-color: var(--dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; letter-spacing: 2px;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-text { font-size: 10px; color: rgba(245,240,232,0.3); letter-spacing: 1px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 40px 24px; }
+    .niches-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .niches, .services, .pricing, .cta-section { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AURA<span>.</span>AGENCY</a>
+  <ul class="nav-links">
+    <li><a href="#niches">Ниши</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#pricing">Тарифы</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Связаться</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Маркетинг нового поколения</div>
+    <h1 class="hero-title">
+      Ваш бизнес —<br>
+      наша <em>страсть</em>
+    </h1>
+    <p class="hero-sub">
+      Маркетинговое агентство для ресторанов, салонов, отелей и локальных брендов. Мы соединяем AI-технологии с глубоким пониманием вашей аудитории.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Начать проект</a>
+      <a href="#services" class="btn-secondary">Наши услуги</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4×</div>
+        <div class="stat-label">Быстрее рынка</div>
+      </div>
+      <div>
+        <div class="stat-num">AI</div>
+        <div class="stat-label">В каждом проекте</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Идей для роста</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="mock-card mock-card-1">
+          <div class="card-label">Контент-план · Ресторан</div>
+          <div class="card-title">Октябрь 2025</div>
+          <div class="card-metric"><span>Охват</span><span>+142%</span></div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:78%"></div></div>
+          <div class="card-metric"><span>Вовлечённость</span><span>+67%</span></div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:54%"></div></div>
+          <div class="card-metric"><span>Бронирования</span><span>+38%</span></div>
+          <div class="card-bar"><div class="card-bar-fill" style="width:38%"></div></div>
+        </div>
+        <div class="mock-card mock-card-2">
+          <div class="card-label">AI · Генерация контента</div>
+          <div class="card-title">Готово за 2 часа</div>
+          <div class="card-metric"><span>12 постов</span><span>✓</span></div>
+          <div class="card-metric"><span>30 сторис</span><span>✓</span></div>
+          <div class="card-metric"><span>Reels × 4</span><span>✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NICHES -->
+<section class="niches" id="niches">
+  <div class="section-header fade-up">
+    <div class="section-tag">Специализация</div>
+    <h2 class="section-title">Мы знаем<br>вашу <em>нишу</em></h2>
+  </div>
+  <div class="niches-grid">
+    <div class="niche-card fade-up">
+      <span class="niche-icon">🍽</span>
+      <div class="niche-num">01</div>
+      <div class="niche-name">Рестораны</div>
+      <div class="niche-desc">Контент, который пробуждает аппетит. Бронирования через соцсети. Управление репутацией на агрегаторах.</div>
+    </div>
+    <div class="niche-card fade-up">
+      <span class="niche-icon">💆</span>
+      <div class="niche-num">02</div>
+      <div class="niche-name">Салоны</div>
+      <div class="niche-desc">До/после контент, программы лояльности, онлайн-запись через Instagram и WhatsApp.</div>
+    </div>
+    <div class="niche-card fade-up">
+      <span class="niche-icon">🏨</span>
+      <div class="niche-num">03</div>
+      <div class="niche-name">Отели</div>
+      <div class="niche-desc">Прямые бронирования, сезонные кампании, работа с OTA, управление отзывами.</div>
+    </div>
+    <div class="niche-card fade-up">
+      <span class="niche-icon">✦</span>
+      <div class="niche-num">04</div>
+      <div class="niche-name">Локальные бренды</div>
+      <div class="niche-desc">Построение идентичности, комьюнити-маркетинг, геотаргетинг на вашу аудиторию.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header fade-up">
+    <div class="section-tag">Что мы делаем</div>
+    <h2 class="section-title">Услуги,<br>которые <em>работают</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-item fade-up">
+      <div class="service-number">01</div>
+      <div class="service-name">SMM & Контент-маркетинг</div>
+      <div class="service-desc">Контент-план, написание текстов, создание визуалов, публикация и аналитика. AI генерирует идеи — мы добавляем душу.</div>
+      <div class="service-price">от 15 000 ₽/мес</div>
+      <div class="service-tags">
+        <span class="tag">Instagram</span><span class="tag">ВКонтакте</span><span class="tag">Telegram</span>
+      </div>
+    </div>
+    <div class="service-item fade-up">
+      <div class="service-number">02</div>
+      <div class="service-name">Таргетированная реклама</div>
+      <div class="service-desc">Настройка и ведение рекламных кампаний, A/B тестирование креативов, оптимизация по заявкам и бронированиям.</div>
+      <div class="service-price">от 20 000 ₽/мес</div>
+      <div class="service-tags">
+        <span class="tag">VK Ads</span><span class="tag">MyTarget</span><span class="tag">Яндекс</span>
+      </div>
+    </div>
+    <div class="service-item fade-up">
+      <div class="service-number">03</div>
+      <div class="service-name">Управление репутацией</div>
+      <div class="service-desc">Мониторинг и ответы на отзывы, работа с 2GIS, Яндекс.Картами, TripAdvisor и Booking. Превращаем негатив в лояльность.</div>
+      <div class="service-price">от 10 000 ₽/мес</div>
+      <div class="service-tags">
+        <span class="tag">2GIS</span><span class="tag">Google Maps</span><span class="tag">TripAdvisor</span>
+      </div>
+    </div>
+    <div class="service-item fade-up">
+      <div class="service-number">04</div>
+      <div class="service-name">Разработка сайтов</div>
+      <div class="service-desc">Лендинги и сайты-визитки для вашей ниши: ресторан, салон, отель. Быстро, красиво, с формой заявки и онлайн-бронированием.</div>
+      <div class="service-price">от 50 000 ₽</div>
+      <div class="service-tags">
+        <span class="tag">Tilda</span><span class="tag">WordPress</span><span class="tag">Под ключ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header fade-up">
+    <div class="section-tag">Тарифы</div>
+    <h2 class="section-title" style="color: var(--cream)">Прозрачные<br><em>цены</em></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card fade-up">
+      <div class="price-tier">Старт</div>
+      <div class="price-amount">15 000</div>
+      <div class="price-period">₽ / месяц</div>
+      <ul class="price-features">
+        <li>1 соцсеть</li>
+        <li>12 постов в месяц</li>
+        <li>20 сторис</li>
+        <li>Контент-план</li>
+        <li>Ежемесячный отчёт</li>
+      </ul>
+      <button class="price-btn" onclick="sendPrompt('Хочу заказать тариф Старт')">Выбрать</button>
+    </div>
+    <div class="price-card featured fade-up">
+      <div class="price-tier">Бизнес</div>
+      <div class="price-amount">35 000</div>
+      <div class="price-period">₽ / месяц</div>
+      <ul class="price-features">
+        <li>2 соцсети</li>
+        <li>20 постов + reels</li>
+        <li>Таргетированная реклама</li>
+        <li>Управление отзывами</li>
+        <li>Еженедельные отчёты</li>
+        <li>Личный менеджер</li>
+      </ul>
+      <button class="price-btn" onclick="sendPrompt('Хочу заказать тариф Бизнес')">Выбрать</button>
+    </div>
+    <div class="price-card fade-up">
+      <div class="price-tier">Премиум</div>
+      <div class="price-amount">65 000</div>
+      <div class="price-period">₽ / месяц</div>
+      <ul class="price-features">
+        <li>3 соцсети</li>
+        <li>Полный контент-цикл</li>
+        <li>Таргет + SEO</li>
+        <li>Фотосъёмка × 1/мес</li>
+        <li>Репутация на всех платформах</li>
+        <li>Стратегия на 3 месяца</li>
+      </ul>
+      <button class="price-btn" onclick="sendPrompt('Хочу заказать тариф Премиум')">Выбрать</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-tag" style="justify-content: center; margin-bottom: 20px;">Начнём</div>
+  <h2 class="section-title fade-up">Готовы к <em>росту?</em></h2>
+  <p class="fade-up">Оставьте контакт — мы свяжемся в течение часа и сделаем бесплатный аудит вашего присутствия в соцсетях.</p>
+  <div class="cta-form fade-up">
+    <input type="text" placeholder="Ваш Instagram или телефон">
+    <button onclick="sendPrompt('Отправить заявку на аудит')">Получить аудит</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURA<span>.</span>AGENCY</div>
+  <div class="footer-text">© 2025 Все права защищены</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Telegram</a>
+    <a href="#">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
